@@ -1,0 +1,62 @@
+version: '3.8'
+
+services:
+
+  # ──────────────────────────────────────────────
+  # MongoDB para o cliente-service
+  # ──────────────────────────────────────────────
+  mongodb-cliente:
+    image: mongo:7.0
+    container_name: mongodb-cliente
+    restart: unless-stopped
+    ports:
+      - "27017:27017"
+    environment:
+      MONGO_INITDB_DATABASE: clientedb
+    volumes:
+      - mongo-cliente-data:/data/db
+    networks:
+      - maxw-network
+
+  # ──────────────────────────────────────────────
+  # MongoDB para o produto-service
+  # ──────────────────────────────────────────────
+  mongodb-produto:
+    image: mongo:7.0
+    container_name: mongodb-produto
+    restart: unless-stopped
+    ports:
+      - "27018:27017"
+    environment:
+      MONGO_INITDB_DATABASE: produtodb
+    volumes:
+      - mongo-produto-data:/data/db
+    networks:
+      - maxw-network
+
+  # ──────────────────────────────────────────────
+  # Mongo Express — UI para gerenciar os bancos
+  # Acesse: http://localhost:8085
+  # ──────────────────────────────────────────────
+  mongo-express:
+    image: mongo-express:1.0.2
+    container_name: mongo-express
+    restart: unless-stopped
+    ports:
+      - "8085:8081"
+    environment:
+      ME_CONFIG_MONGODB_SERVER: mongodb-cliente
+      ME_CONFIG_BASICAUTH_USERNAME: admin
+      ME_CONFIG_BASICAUTH_PASSWORD: admin123
+    depends_on:
+      - mongodb-cliente
+    networks:
+      - maxw-network
+
+volumes:
+  mongo-cliente-data:
+  mongo-produto-data:
+
+networks:
+  maxw-network:
+    driver: bridge

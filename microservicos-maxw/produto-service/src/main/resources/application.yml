@@ -1,0 +1,17 @@
+spring:
+  application:
+    name: produto-service
+  data:
+    mongodb:
+      host: localhost
+      port: 27017
+      database: produtodb
+      auto-index-creation: true
+
+server:
+  port: 8082
+
+logging:
+  level:
+    br.com.maxw: DEBUG
+    org.springframework.data.mongodb: INFO
